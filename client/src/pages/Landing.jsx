@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
   Activity,
   ArrowUpRight,
@@ -139,6 +140,14 @@ function App() {
             Workspace <span>/</span> <strong>{activeNav}</strong>
           </div>
           <div className="topbar-actions">
+            <div className="topbar-auth-actions">
+              <Link className="topbar-login-button" to="/login">
+                Login
+              </Link>
+              <Link className="topbar-register-button" to="/register">
+                Register
+              </Link>
+            </div>
             <button className="icon-button soft-panel" aria-label="Search">
               <Search size={18} />
             </button>

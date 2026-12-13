@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Sparkles
 } from "lucide-react";
+import { API_URL } from "../services/workspaceApi";
 import "./Auth.css";
 
 export default function Register() {
@@ -52,6 +53,11 @@ export default function Register() {
       return;
     }
 
+    if (!/[A-Za-z]/.test(form.password) || !/\d/.test(form.password)) {
+      setError("Password must contain at least one letter and one number.");
+      return;
+    }
+
     if (form.password !== form.confirmPassword) {
       setError("Passwords do not match.");
       return;
@@ -62,11 +68,14 @@ export default function Register() {
       return;
     }
 
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 30_000);
+
     try {
       setLoading(true);
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/auth/register`,
+        `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -75,20 +84,29 @@ export default function Register() {
             name: form.name.trim(),
             email: form.email.trim().toLowerCase(),
             password: form.password
-          })
+          }),
+          signal: controller.signal
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(data.message || "Registration failed.");
       }
 
-      navigate("/app");
+      // The server establishes a session on registration, so take the new
+      // member straight to their dashboard instead of asking them to sign in
+      // again.
+      navigate("/app/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(
+        err.name === "AbortError"
+          ? "The request timed out. Please try again."
+          : err.message || "Something went wrong. Please try again."
+      );
     } finally {
+      window.clearTimeout(timer);
       setLoading(false);
     }
   };
@@ -126,7 +144,7 @@ export default function Register() {
               onChange={handleChange}
               autoComplete="name"
               minLength={2}
-              maxLength={80}
+              maxLength={60}
               required
             />
           </div>
@@ -142,6 +160,7 @@ export default function Register() {
               value={form.email}
               onChange={handleChange}
               autoComplete="email"
+              maxLength={254}
               required
             />
           </div>
@@ -158,6 +177,7 @@ export default function Register() {
               onChange={handleChange}
               autoComplete="new-password"
               minLength={8}
+              maxLength={128}
               required
             />
             <button

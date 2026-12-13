@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   BrainCircuit,
   Eye,
@@ -10,16 +10,21 @@ import {
   ArrowRight,
   Sparkles
 } from "lucide-react";
+import { API_URL } from "../services/workspaceApi";
 import "./Auth.css";
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [rememberMe, setRememberMe] = useState(() =>
+    Boolean(window.localStorage.getItem("teamos.rememberEmail"))
+  );
   const [form, setForm] = useState({
-    email: "",
+    email: window.localStorage.getItem("teamos.rememberEmail") || "",
     password: ""
   });
 
@@ -36,30 +41,45 @@ export default function Login() {
       return;
     }
 
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 30_000);
+
     try {
       setLoading(true);
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/auth/login`,
+        `${API_URL}/api/auth/login`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
-          body: JSON.stringify(form)
+          body: JSON.stringify(form),
+          signal: controller.signal
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(data.message || "Unable to log in.");
       }
 
-      // The server should set a secure HttpOnly session cookie.
-      navigate("/app");
+      if (rememberMe) {
+        window.localStorage.setItem("teamos.rememberEmail", form.email.trim());
+      } else {
+        window.localStorage.removeItem("teamos.rememberEmail");
+      }
+
+      // Return to the invitation or workspace route that started login.
+      navigate(location.state?.from || "/app/dashboard", { replace: true });
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(
+        err.name === "AbortError"
+          ? "The request timed out. Please try again."
+          : err.message || "Something went wrong. Please try again."
+      );
     } finally {
+      window.clearTimeout(timer);
       setLoading(false);
     }
   };
@@ -96,6 +116,7 @@ export default function Login() {
               value={form.email}
               onChange={handleChange}
               autoComplete="email"
+              maxLength={254}
               required
             />
           </div>
@@ -111,6 +132,7 @@ export default function Login() {
               value={form.password}
               onChange={handleChange}
               autoComplete="current-password"
+              maxLength={128}
               required
             />
             <button
@@ -125,7 +147,11 @@ export default function Login() {
 
           <div className="form-options">
             <label className="remember-label">
-              <input type="checkbox" />
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(event) => setRememberMe(event.target.checked)}
+              />
               Remember me
             </label>
             <button

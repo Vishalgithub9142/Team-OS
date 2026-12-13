@@ -1,12 +1,14 @@
 # AI Operating System for Teams 🧠⚙️
 
-An early prototype of an AI-native collaborative workspace for managing projects, tasks, meetings, and code activity. The long-term goal is an active AI project manager that understands team context, detects blockers, and helps automate project planning.
+An AI-assisted collaborative workspace for managing users, teams, projects, tasks, approvals, and code activity. For the current implementation status, architecture, verification instructions, and remaining work, see [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md). For a complete project explanation suitable for a report or presentation, see [docs/PROJECT_EXPLANATION.md](docs/PROJECT_EXPLANATION.md).
 
 ## 🚀 The Vision
 
-Modern teams lose hours syncing context across chats, docs, and task boards. The project aims to bring that information together and use Large Language Models (LLMs) and vector search to identify blockers and keep teams aligned. These AI capabilities are planned and are not implemented in the current prototype.
+Modern teams lose hours syncing context across chats, docs, and task boards. The project brings that information together and uses Large Language Models (LLMs) and vector search to identify blockers and keep teams aligned. Core AI planning, project memory retrieval, PR review, and mentor features are implemented; the broader capabilities below remain future work.
 
-## ✨ Planned Features
+## 🧭 Product Direction
+
+The product direction includes meeting intelligence, richer project health reporting, blocker detection, presence indicators, larger-scale semantic search, and enterprise audit features. Some core versions of planning, project memory, chat, approvals, and analytics are already implemented; see the handoff document for scope and known limitations.
 
 ### 1. AI-Driven Project Planning
 * **Brief-to-Plan Decomposition:** Upload a raw product brief (PDF/Markdown), and the AI will automatically break it down into epics, actionable tasks, and assign dependencies.
@@ -17,12 +19,12 @@ Modern teams lose hours syncing context across chats, docs, and task boards. The
 * **Health Summaries:** Automated weekly project health reports generated based on real-time team activity.
 
 ### 3. Smart Collaboration Hub
-* **Real-time Sync:** WebSockets power live presence, typing indicators, and instant comment updates.
-* **Workspace RAG (Semantic Search):** Instantly search across thousands of tasks, chats, and documents using natural language (e.g., *"What did we decide about the database schema last week?"*).
+* **Real-time Sync:** Socket.IO delivers project-scoped live chat with typing indicators. Presence and read receipts remain future work.
+* **Workspace RAG (Semantic Search):** Project memory supports embedding-based retrieval when an OpenAI key is configured; broad workspace indexing is future work.
 
 ### 4. Enterprise-Grade Security & Auditing
 * **Agent Approval Boundaries:** The AI can draft task updates and reassignments, but a human must explicitly click "Approve" before changes are executed.
-* **Strict Audit Trail:** 100% of actions (both human and AI) are logged for accountability.
+* **Strict Audit Trail:** Key human and AI actions are recorded in the workspace activity feed for accountability.
 * **Multi-Tenant Architecture:** Total data isolation between different workspaces.
 
 ## 🛠️ Current Technology Stack
@@ -30,11 +32,11 @@ Modern teams lose hours syncing context across chats, docs, and task boards. The
 **Frontend:**
 * React 19 with JavaScript
 * Vite
-* CSS
+* CSS and Socket.IO client
 * Lucide React icons
 
 **Backend:**
-* Node.js and Express 5
+* Node.js, Express 5, and Socket.IO
 * Mongoose for MongoDB access
 * Helmet and CORS middleware
 * dotenv for environment configuration
@@ -64,11 +66,9 @@ These are aspirational targets; the current prototype has not been benchmarked a
    ```
 
 2. **Configure the server:**
-   * Create `server/.env` and set your MongoDB connection string:
-     ```env
-     MONGODB_URI=mongodb://127.0.0.1:27017/team_os
-     ```
-   * For MongoDB Atlas, use your Atlas connection string instead.
+   * Copy `server/.env.example` to `server/.env`.
+   * Set `MONGODB_URI`, a `SESSION_SECRET` of at least 32 characters, and `CLIENT_URL=http://localhost:5173`.
+   * Add provider credentials (`OPENAI_API_KEY`, `GITHUB_TOKEN`, SMTP) only when testing those integrations. Never commit `server/.env`.
 
 3. **Install dependencies and run the server:**
    ```bash
@@ -84,12 +84,9 @@ These are aspirational targets; the current prototype has not been benchmarked a
    npm run dev
    ```
 
-## 🎥 Current Prototype Demo
-1. Add a task from the dashboard.
-2. Move tasks between Todo, In Progress, and Done.
-3. View the task counts update in the dashboard.
+## ✅ Working Features
 
-AI planning, chat-based blocker detection, and automated risk updates are planned features and are not part of the current demo.
+Registration and login, workspace membership and invitations, project/task CRUD, dependency tracking, leader approval for generated tasks, skill-based recommendations, project chat, memory search, GitHub sync, and rule-based delivery analysis are implemented to varying completeness. These still need broader failure-mode, permission, and external-provider testing. Run `npm run test:e2e` from `client` for the browser suite and consult the handoff document before contributing.
 
 ---
 *Built by [Your Name/Handle] - Combining full-stack engineering with applied AI.*

@@ -7,6 +7,7 @@ import User from "../models/Users.js";
 import { requireAuth } from "../middlewares/auth.js";
 import { clientKeyGenerator } from "../middlewares/rateLimit.js";
 import { env } from "../config/env.js";
+import { sessionCookieSameSite } from "../config/session.js";
 
 const router = express.Router();
 
@@ -287,7 +288,7 @@ router.post("/logout", requireAuth, (req, res, next) => {
     res.clearCookie("teamosai.sid", {
       httpOnly: true,
       secure: env.isProduction,
-      sameSite: "strict",
+      sameSite: sessionCookieSameSite,
       path: "/",
     });
 

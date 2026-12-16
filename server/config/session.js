@@ -5,6 +5,12 @@ import { env } from "./env.js";
 
 const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
+// Production deployments often host the client and API on different sites
+// (for example Vercel + Render). Browsers only attach cookies to cross-site
+// credentialed requests when SameSite=None; Secure is set. State-changing
+// requests remain protected by the Origin/Referer check in security.js.
+export const sessionCookieSameSite = env.isProduction ? "none" : "strict";
+
 let sessionStore;
 
 if (env.isTest) {
@@ -34,7 +40,7 @@ export const sessionMiddleware = session({
   cookie: {
     httpOnly: true,
     secure: env.isProduction,
-    sameSite: "strict",
+    sameSite: sessionCookieSameSite,
     maxAge: SESSION_MAX_AGE_MS,
     path: "/",
   },

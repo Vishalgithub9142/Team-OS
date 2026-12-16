@@ -1,0 +1,40 @@
+# Render Blueprint for the TeamOS AI backend.
+# Frontend is deployed separately on Vercel (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: team-os-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Required: set after Vercel deployment, e.g. https://your-app.vercel.app
+      - key: CLIENT_URL
+        sync: false
+      # Required: MongoDB Atlas connection string.
+      - key: MONGODB_URI
+        sync: false
+      # Generated automatically by Render (32+ characters).
+      - key: SESSION_SECRET
+        generateValue: true
+      # Optional integrations; leave blank to use deterministic fallbacks.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

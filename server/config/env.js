@@ -49,6 +49,15 @@ export function assertRuntimeEnv() {
   if (env.emailTestMode && env.isProduction) {
     problems.push("EMAIL_TEST_MODE must not be enabled in production.");
   }
+  if (env.isProduction) {
+    for (const origin of env.clientOrigins) {
+      if (!origin.startsWith("https://")) {
+        problems.push(
+          `CLIENT_URL origins must use https:// in production (got "${origin}").`
+        );
+      }
+    }
+  }
 
   if (problems.length > 0) {
     throw new Error(`Invalid server configuration:\n- ${problems.join("\n- ")}`);

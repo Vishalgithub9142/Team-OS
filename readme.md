@@ -1,6 +1,6 @@
 # AI Operating System for Teams 🧠⚙️
 
-An AI-assisted collaborative workspace for managing users, teams, projects, tasks, approvals, and code activity. For the current implementation status, architecture, verification instructions, and remaining work, see [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md). For a complete project explanation suitable for a report or presentation, see [docs/PROJECT_EXPLANATION.md](docs/PROJECT_EXPLANATION.md).
+An AI-assisted collaborative workspace for managing users, teams, projects, tasks, approvals, and code activity. Deployment steps for Vercel (client), Render (server), and MongoDB Atlas are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). For the current implementation status, architecture, verification instructions, and remaining work, see [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md). For a complete project explanation suitable for a report or presentation, see [docs/PROJECT_EXPLANATION.md](docs/PROJECT_EXPLANATION.md).
 
 ## 🚀 The Vision
 

@@ -80,7 +80,7 @@ TeamOS AI is a React/Vite client with an Express 5, MongoDB/Mongoose backend. It
 3. Move embedding, decomposition, retrospective, and review calls to a queue with retries if traffic grows; they are currently synchronous with timeouts and fallbacks.
 4. Replace the in-memory rate-limit store with Redis when running multiple API instances.
 5. Deploy review: MongoDB indexes/backups, least-privilege `GITHUB_TOKEN`, managed secrets, SMTP reputation, HTTPS-only cookies, Socket.IO sticky sessions or a proxy that supports WebSockets.
-6. If the client and API are deployed on different sites, switch to a same-site deployment or add a token-based CSRF strategy; the current strict cookie assumes same-site hosting.
+6. Deployment steps for Vercel + Render + Atlas are in `docs/DEPLOYMENT.md`. Production uses a `SameSite=None; Secure` cookie for cross-site hosting; if third-party cookie blocking is a concern, serve the client and API from the same site and restore `SameSite=Strict`.
 7. Treat dynamic allocation, fairness, delay analysis, and skill gaps as explainable heuristics until sufficient historical data exists for model training.
 
 ## Local Setup

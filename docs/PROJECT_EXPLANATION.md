@@ -708,7 +708,7 @@ The review is fail-closed: if the server token cannot verify a repository and no
 - Unknown emails are checked against a dummy hash so login timing does not reveal whether an account exists.
 - Generic login error: "Invalid email or password."
 - Session regeneration after login prevents session fixation.
-- Session cookie: `HttpOnly`, `SameSite=Strict`, `Secure` in production, 7-day rolling expiry.
+- Session cookie: `HttpOnly`, `Secure` in production, 7-day rolling expiry, and `SameSite=Strict` in development. In production it uses `SameSite=None` so the Vercel-hosted client can send it to the Render-hosted API; CSRF protection still relies on the Origin/Referer allow-list.
 - Sessions are stored in MongoDB through `connect-mongo`.
 
 ### 11.2 CSRF and origin control
@@ -716,7 +716,7 @@ The review is fail-closed: if the server token cannot verify a repository and no
 - CORS accepts only configured `CLIENT_URL` origins.
 - State-changing requests must have an allowed `Origin` or `Referer`.
 - In production, requests without an origin are rejected.
-- The session cookie is `SameSite=Strict`.
+- Sessions use `SameSite=Strict` in development and `SameSite=None; Secure` in production for the cross-site Vercel + Render deployment (see `docs/DEPLOYMENT.md`).
 - The frontend and API are expected to be deployed on the same site. A cross-site deployment would require a different CSRF strategy.
 
 ### 11.3 Input and query safety
@@ -1013,7 +1013,7 @@ The final polish pass included:
 
 1. **No trained ML model.** Allocation, fairness, delay risk, critical path, velocity, and skill-gap analysis are transparent heuristics. Only decomposition, mentor answers, retrospective prose, embeddings, and code-review prose use an LLM.
 2. **OpenAI and GitHub are optional.** Without keys, those features use fallbacks; GitHub-dependent features cannot fetch live data.
-3. **Same-site deployment assumption.** The session cookie is `SameSite=Strict`; a cross-site frontend/API deployment needs a different CSRF/session strategy.
+3. **Cross-site cookie dependency.** Production uses a `SameSite=None; Secure` session cookie for the Vercel + Render split deployment; browsers that block third-party cookies (e.g. Safari by default) will not keep the session, in which case host client and API on the same site.
 4. **Synchronous AI calls.** Decomposition, retrospective, mentor, and review calls run inside the request with timeouts. A production system with high traffic should move them to a queue.
 5. **In-memory rate limiting.** The default rate-limit store is per-process. Multiple API instances should use Redis.
 6. **No database-backed integration test suite.** Current automated coverage is unit/security tests plus the browser E2E suite.

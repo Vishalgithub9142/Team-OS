@@ -11,7 +11,7 @@
 
 .auth-brand {
   display: flex;
-  width: min(100%, 460px);
+  width: min(460px, calc(100% - 40px));
   align-items: center;
   gap: 12px;
   margin-bottom: 20px;
@@ -295,6 +295,14 @@
   .auth-page {
     justify-content: flex-start;
     padding: 24px 16px;
+  }
+
+  .form-options {
+    flex-wrap: wrap;
+  }
+
+  .remember-label {
+    white-space: normal;
   }
 
   .auth-brand {

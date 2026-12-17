@@ -553,37 +553,54 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .project-card { grid-template-columns: 1fr auto; }
   .progress-area { grid-column: 1 / -1; }
   .ai-grid { columns: 1; }
+  .task-board { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
-@media (max-width: 720px) {
-  .app-shell { display: block; padding: 12px; }
-  .sidebar { min-height: auto; margin-bottom: 20px; padding: 13px; }
-  .workspace-switcher, .section-label, .sidebar > .nav-item { display: none; }
-  .nav-list { display: flex; overflow-x: auto; gap: 5px; }
-  .nav-item { flex: 0 0 auto; width: auto; padding: 10px; }
+
+@media (max-width: 860px) {
+  .app-shell { display: block; padding: 10px; }
+  .sidebar { min-height: auto; margin-bottom: 14px; padding: 10px 12px; }
+  .brand { padding-bottom: 8px; }
+  .brand p { display: none; }
+  .sidebar .workspace-switcher,
+  .sidebar .section-label { display: none; }
+  .nav-list { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 4px; }
+  .nav-item { flex: 0 0 auto; width: auto; padding: 9px 11px; white-space: nowrap; }
   .nav-item span { font-size: 11px; }
-  .brand { padding-bottom: 12px; }
-  .topbar { padding: 5px 2px 15px; }
-  .welcome-row { align-items: flex-start; flex-direction: column; }
+  .nav-item .new-tag { display: none; }
+  .sidebar > .nav-item { margin-top: 6px; }
+  .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0;
+    padding-top: 8px;
+    overflow-x: auto;
+  }
+  .sidebar-bottom .nav-item { flex: 0 0 auto; width: auto; }
+  .sidebar-bottom .profile { display: none; }
+  .logout-button { margin-left: auto; flex: 0 0 auto; padding: 9px 14px; }
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 2px 2px 14px; }
+  .welcome-row { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .welcome-row .primary-button { width: 100%; }
   .stats-grid { gap: 12px; }
   .stat-card { padding: 14px; }
   .stat-note { display: none; }
-  .project-card { grid-template-columns: 1fr auto; gap: 14px; padding: 15px; }
+  .section-heading, .my-tasks-header { align-items: flex-start; flex-wrap: wrap; }
+  .section-heading > div, .my-tasks-header > div { min-width: 0; }
+  .project-card { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; padding: 16px; }
   .project-info { grid-column: 1 / -1; }
-  .task-board { grid-template-columns: 1fr; gap: 20px; }
-  .task-board-actions,
-  .my-tasks-header,
-  .chat-compose,
-  .section-header {
-    width: 100%;
-    align-items: stretch;
-    flex-direction: column;
-  }
+  .project-actions { justify-self: end; }
+  .task-board-actions { width: 100%; flex-wrap: wrap; }
   .task-board-actions .project-switcher,
-  .chat-compose input,
-  .chat-compose button,
-  .project-switcher {
-    width: 100%;
+  .task-board-actions .secondary-button { flex: 1 1 160px; width: 100%; }
+  .chat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
   }
+  .chat-header .project-switcher { flex: 1 1 160px; width: 100%; }
   .task-form-grid,
   .profile-form {
     grid-template-columns: 1fr;
@@ -594,11 +611,27 @@ h1, h2, h3, h4, p { overflow-wrap: anywhere; }
   .inline-edit-row {
     grid-template-columns: 1fr;
   }
-  .project-actions {
-    justify-self: end;
-  }
   .task-column { padding: 12px; border-radius: 16px; background: #e8ebf5; }
   .page-footer { align-items: flex-start; flex-direction: column; }
+  .notification-panel { top: 70px; right: 12px; }
+}
+
+@media (max-width: 520px) {
+  .app-shell { padding: 8px; }
+  .sidebar { padding: 10px; }
+  .brand h2 { font-size: 17px; }
+  .topbar-actions { gap: 8px; }
+  .topbar-login-button,
+  .topbar-register-button { padding: 0 12px; font-size: 13px; }
+  .stats-grid { gap: 10px; }
+  .stat-card { padding: 12px; }
+  .stat-icon { width: 34px; height: 34px; }
+  .stat-card h2 { font-size: 23px; }
+  .welcome-row h1 { font-size: 26px; }
+  .form-actions { flex-direction: column; }
+  .form-actions .primary-button,
+  .form-actions .secondary-button { width: 100%; }
+  .notification-panel { top: 64px; right: 8px; width: calc(100vw - 16px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }

@@ -669,23 +669,26 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .workspace-layout {
     display: block;
   }
 
   .workspace-sidebar {
     width: 100%;
+    min-width: 0;
     min-height: auto;
-    padding: 16px;
+    padding: 14px 16px;
   }
 
   .workspace-brand {
-    margin-bottom: 22px;
+    margin-bottom: 16px;
   }
 
   .workspace-list {
     display: flex;
+    gap: 8px;
+    padding-bottom: 4px;
     overflow-x: auto;
   }
 
@@ -693,36 +696,124 @@
     min-width: 180px;
   }
 
+  .sidebar-create {
+    width: auto;
+    margin-top: 12px;
+    padding: 10px 14px;
+  }
+
   .workspace-main {
-    padding: 24px 15px;
+    padding: 20px 15px;
   }
 
   .workspace-summary {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .workspace-topbar {
+    flex-wrap: wrap;
     align-items: flex-start;
+  }
+
+  .workspace-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .workspace-header-actions > * {
+    flex: 1 1 160px;
   }
 
   .workspace-section {
     padding: 17px;
-    overflow-x: auto;
-  }
-
-  .members-table {
-    min-width: 600px;
+    overflow: visible;
   }
 
   .section-header {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .section-header .primary-button {
-    white-space: nowrap;
+    margin-left: auto;
+  }
+
+  .members-table {
+    min-width: 0;
+  }
+
+  .member-row.table-heading {
+    display: none;
+  }
+
+  .member-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    min-height: 0;
+    padding: 14px 2px;
+  }
+
+  .member-profile {
+    grid-column: 1 / -1;
+  }
+
+  .member-row > .role-pill,
+  .member-row > .role-select {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .member-row > .joined-date {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .member-row > .member-actions {
+    grid-column: 2;
+    grid-row: 3;
+    justify-content: flex-end;
   }
 
   .invitation-row {
     flex-wrap: wrap;
+  }
+
+  .invitation-email {
+    flex: 1 1 100%;
+  }
+
+  .empty-workspace {
+    margin: 48px auto;
+    padding: 28px 20px;
+  }
+
+  .workspace-modal {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .workspace-topbar h1 {
+    font-size: 23px;
+  }
+
+  .workspace-header-actions > * {
+    flex: 1 1 100%;
+  }
+
+  .summary-card {
+    padding: 16px;
+  }
+
+  .section-header .primary-button {
+    width: 100%;
+  }
+
+  .invitation-card {
+    padding: 30px 20px;
   }
 }
